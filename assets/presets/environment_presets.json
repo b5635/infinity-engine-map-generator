@@ -1,0 +1,289 @@
+{
+  "comment": "Ideas for the Create tab. The app adds the trigger word, camera, light and colors itself, so a prompt here only describes the place. 'layout' names a template on the Paint layout tab.",
+  "presets": [
+    {
+      "id": "hive_square",
+      "name": "Hive square",
+      "category": "City",
+      "prompt": "Sigil Hive slum, a wide empty packed dirt square in the lower half, crooked timber tenements with rusty metal roofs along the top, crates and barrels against the walls",
+      "layout": "Open square"
+    },
+    {
+      "id": "hive_street",
+      "name": "Hive street",
+      "category": "City",
+      "prompt": "Sigil Hive slum, a wide empty packed dirt street running from the lower left to the upper right, crooked tenements on both sides, curved blade spikes on the roofs",
+      "layout": "Diagonal street"
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "category": "City",
+      "prompt": "a town market on a paved square, a few canvas stalls and carts along the edges, stone houses with tiled roofs behind them, open space in the middle",
+      "layout": "Open square"
+    },
+    {
+      "id": "crossroads",
+      "name": "Town crossroads",
+      "category": "City",
+      "prompt": "two cobbled streets crossing between half-timbered houses, a stone well on one corner, wooden signs",
+      "layout": "Crossroads"
+    },
+    {
+      "id": "docks",
+      "name": "Docks",
+      "category": "City",
+      "prompt": "a harbor street with warehouses, a wooden dock reaching into dark water, coiled rope, crates and barrels",
+      "layout": "Riverside"
+    },
+    {
+      "id": "foundry",
+      "name": "Foundry yard",
+      "category": "City",
+      "prompt": "an industrial yard with brick furnaces, rusted pipes, chimneys and heaps of scrap metal, packed cinder ground",
+      "layout": "Corner street"
+    },
+    {
+      "id": "noble",
+      "name": "Noble district",
+      "category": "City",
+      "prompt": "a clean paved avenue between grey stone mansions with iron fences, clipped hedges and a small fountain",
+      "layout": "Street across"
+    },
+    {
+      "id": "tavern",
+      "name": "Tavern",
+      "category": "Indoors",
+      "prompt": "the inside of a tavern seen from above, wooden plank floor, a long bar, round tables and stools, a stone fireplace, dark outside the walls",
+      "layout": "One room"
+    },
+    {
+      "id": "temple",
+      "name": "Temple hall",
+      "category": "Indoors",
+      "prompt": "the inside of a temple, polished stone floor, two rows of columns, an altar at the far end, braziers, dark outside the walls",
+      "layout": "One room"
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "category": "Indoors",
+      "prompt": "the inside of an old library, tall bookshelves along the walls, reading tables, worn rugs on a wooden floor, dark outside the walls",
+      "layout": "One room"
+    },
+    {
+      "id": "mortuary",
+      "name": "Mortuary",
+      "category": "Indoors",
+      "prompt": "a grim mortuary hall, stone floor with drains, rows of embalming slabs, iron shelves with jars, dark outside the walls",
+      "layout": "One room"
+    },
+    {
+      "id": "crypt",
+      "name": "Crypt",
+      "category": "Dungeon",
+      "prompt": "an underground crypt, stone floor, rows of sarcophagi along the walls, carved arches, bones in the corners, black outside the walls",
+      "layout": "Dungeon rooms"
+    },
+    {
+      "id": "sewer",
+      "name": "Sewers",
+      "category": "Dungeon",
+      "prompt": "brick sewer tunnels with a channel of murky green water, narrow stone walkways on both sides, rusty grates",
+      "layout": "Street across"
+    },
+    {
+      "id": "prison",
+      "name": "Prison",
+      "category": "Dungeon",
+      "prompt": "a dungeon cell block, stone floor, iron-barred cells along the walls, chains, straw, black outside the walls",
+      "layout": "Dungeon rooms"
+    },
+    {
+      "id": "cavern",
+      "name": "Cavern",
+      "category": "Dungeon",
+      "prompt": "a natural cave with an uneven rock floor, stalagmites along the edges and a dark pool, black outside the rock walls",
+      "layout": "Forest clearing"
+    },
+    {
+      "id": "spider",
+      "name": "Spider nest",
+      "category": "Dungeon",
+      "prompt": "a cave covered in thick white webs, egg sacs along the walls, an open rock floor in the middle, black outside the rock walls",
+      "layout": "Forest clearing"
+    },
+    {
+      "id": "road",
+      "name": "Forest road",
+      "category": "Outdoors",
+      "prompt": "a dirt road through a thick forest, tall trees on both sides, ferns, a fallen log",
+      "layout": "Diagonal street"
+    },
+    {
+      "id": "clearing",
+      "name": "Forest clearing",
+      "category": "Outdoors",
+      "prompt": "a grassy clearing in a dense forest, a ring of old standing stones, mushrooms and roots around the edge",
+      "layout": "Forest clearing"
+    },
+    {
+      "id": "ruins",
+      "name": "Overgrown ruins",
+      "category": "Outdoors",
+      "prompt": "overgrown ruins of a small temple, broken columns, cracked paving with grass in between, moss and ivy",
+      "layout": "Open square"
+    },
+    {
+      "id": "camp",
+      "name": "Bandit camp",
+      "category": "Outdoors",
+      "prompt": "a camp in a rocky valley, patched tents around a campfire, crates and a wagon, trampled dirt",
+      "layout": "Forest clearing"
+    },
+    {
+      "id": "village",
+      "name": "Farm village",
+      "category": "Outdoors",
+      "prompt": "a small farming village, thatched cottages, vegetable plots, wooden fences and a dirt road",
+      "layout": "Corner street"
+    },
+    {
+      "id": "snow",
+      "name": "Snowy pass",
+      "category": "Outdoors",
+      "prompt": "a snow-covered mountain pass, dark rocks and pine trees along the sides, a trampled path through the snow",
+      "layout": "Diagonal street"
+    },
+    {
+      "id": "graveyard",
+      "name": "Graveyard",
+      "category": "Outdoors",
+      "prompt": "an old graveyard with crooked headstones, a small stone mausoleum, dead trees and an iron fence",
+      "layout": "Crossroads"
+    },
+    {
+      "id": "baator",
+      "name": "Baator",
+      "category": "Planes",
+      "prompt": "a cracked plain of black and red rock in the Nine Hells, glowing fissures, jagged iron spires, ash on the ground",
+      "layout": "Street across"
+    },
+    {
+      "id": "mechanus",
+      "name": "Mechanus",
+      "category": "Planes",
+      "prompt": "a walkway of interlocking brass gears and riveted metal plates, pistons and turning cogs below",
+      "layout": "Crossroads"
+    },
+    {
+      "id": "limbo",
+      "name": "Limbo",
+      "category": "Planes",
+      "prompt": "an island of broken stone floating in swirling chaos, half-melted walls, patches of fire and ice",
+      "layout": "Forest clearing"
+    }
+  ],
+  "light": [
+    {
+      "name": "Daylight",
+      "words": ""
+    },
+    {
+      "name": "Overcast",
+      "words": "overcast diffuse daylight"
+    },
+    {
+      "name": "Late afternoon",
+      "words": "low warm afternoon light, long shadows"
+    },
+    {
+      "name": "Night",
+      "words": "at night, dark blue ambient light, warm orange lamplight from windows"
+    },
+    {
+      "name": "Torchlight",
+      "words": "dark, lit by torches, pools of warm light on the floor"
+    },
+    {
+      "name": "Eerie glow",
+      "words": "dark, faint green glow, deep shadows"
+    }
+  ],
+  "palette": [
+    {
+      "name": "Rust and brown (Torment)",
+      "words": "muted rust and brown palette"
+    },
+    {
+      "name": "Earthy greens",
+      "words": "muted green and brown palette"
+    },
+    {
+      "name": "Cold greys",
+      "words": "cold grey and blue palette"
+    },
+    {
+      "name": "Warm stone",
+      "words": "warm sandstone palette"
+    },
+    {
+      "name": "Hellish reds",
+      "words": "black and deep red palette"
+    },
+    {
+      "name": "Let the model pick",
+      "words": ""
+    }
+  ],
+  "add": [
+    {
+      "name": "Crates and barrels",
+      "words": "crates and barrels against the walls"
+    },
+    {
+      "name": "Puddles",
+      "words": "shallow puddles"
+    },
+    {
+      "name": "Statue",
+      "words": "a weathered stone statue"
+    },
+    {
+      "name": "Well",
+      "words": "a round stone well"
+    },
+    {
+      "name": "Market stalls",
+      "words": "canvas market stalls"
+    },
+    {
+      "name": "Broken cart",
+      "words": "a broken wooden cart"
+    },
+    {
+      "name": "Campfire",
+      "words": "a small campfire"
+    },
+    {
+      "name": "Stairs",
+      "words": "stone stairs leading up"
+    },
+    {
+      "name": "Bridge",
+      "words": "a small stone bridge"
+    },
+    {
+      "name": "Dead trees",
+      "words": "bare dead trees"
+    },
+    {
+      "name": "Vines",
+      "words": "vines on the walls"
+    },
+    {
+      "name": "Fog",
+      "words": "thin mist over the ground"
+    }
+  ]
+}

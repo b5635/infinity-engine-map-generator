@@ -1,0 +1,148 @@
+{
+  "$comment": "Which models the app offers. MODEL_REPO_ID is the Sigil style (LoRA) on Hugging Face; point it at another repo to swap it. 'trigger_word' has to match the captions the style was trained on.",
+  "MODEL_REPO_ID": "pokcx/pst-sigil-klein9b",
+  "MODEL_REVISION": null,
+  "display_name": "Planescape: Torment - Sigil",
+  "adapter_file": "pstsigil_klein9b_v1.safetensors",
+  "adapter_gb": 0.17,
+  "trigger_word": "pstsigil",
+  "trigger_comment": "The model card says 'pst-sigil', but all 487 training captions start with 'pstsigil', so that is what the style actually learned.",
+  "pipeline_class": "Flux2KleinPipeline",
+  "base_repo_id": "unsloth/FLUX.2-klein-base-9B",
+  "base_repo_comment": "Ungated mirror of black-forest-labs/FLUX.2-klein-base-9B. Only the small shared parts (VAE, scheduler, tokenizer, transformer config) come from here.",
+  "component_paths": [
+    "vae/",
+    "scheduler/",
+    "tokenizer/",
+    "transformer/config.json"
+  ],
+  "text_encoder": {
+    "repo_id": "unsloth/Qwen3-8B-GGUF",
+    "file": "Qwen3-8B-Q4_K_M.gguf",
+    "download_gb": 5.03
+  },
+  "variants": [
+    {
+      "id": "fast",
+      "name": "Klein 9B Fast",
+      "repo_id": "unsloth/FLUX.2-klein-9B-GGUF",
+      "distilled": true,
+      "steps": 4,
+      "guidance_scale": 1.0,
+      "summary": "Best for making maps. Finishes in 4 steps.",
+      "options": [
+        {
+          "id": "Q2_K",
+          "file": "flux-2-klein-9b-Q2_K.gguf",
+          "download_gb": 3.4,
+          "min_vram_gb": 6,
+          "rec_vram_gb": 6,
+          "quality": "Low"
+        },
+        {
+          "id": "Q3_K_M",
+          "file": "flux-2-klein-9b-Q3_K_M.gguf",
+          "download_gb": 4.77,
+          "min_vram_gb": 6,
+          "rec_vram_gb": 8,
+          "quality": "Fair"
+        },
+        {
+          "id": "Q4_K_M",
+          "file": "flux-2-klein-9b-Q4_K_M.gguf",
+          "download_gb": 5.67,
+          "min_vram_gb": 8,
+          "rec_vram_gb": 10,
+          "quality": "Good"
+        },
+        {
+          "id": "Q5_K_M",
+          "file": "flux-2-klein-9b-Q5_K_M.gguf",
+          "download_gb": 7.02,
+          "min_vram_gb": 8,
+          "rec_vram_gb": 12,
+          "quality": "Very good"
+        },
+        {
+          "id": "Q6_K",
+          "file": "flux-2-klein-9b-Q6_K.gguf",
+          "download_gb": 7.87,
+          "min_vram_gb": 10,
+          "rec_vram_gb": 12,
+          "quality": "Excellent"
+        },
+        {
+          "id": "Q8_0",
+          "file": "flux-2-klein-9b-Q8_0.gguf",
+          "download_gb": 10.25,
+          "min_vram_gb": 12,
+          "rec_vram_gb": 20,
+          "quality": "Nearly the original"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "Klein 9B Base",
+      "repo_id": "unsloth/FLUX.2-klein-base-9B-GGUF",
+      "distilled": false,
+      "steps": 24,
+      "guidance_scale": 4.0,
+      "summary": "Needed for training your own style. It can make maps too, but takes about 12 times longer.",
+      "options": [
+        {
+          "id": "Q2_K",
+          "file": "flux-2-klein-base-9b-Q2_K.gguf",
+          "download_gb": 3.4,
+          "min_vram_gb": 6,
+          "rec_vram_gb": 6,
+          "quality": "Low"
+        },
+        {
+          "id": "Q3_K_M",
+          "file": "flux-2-klein-base-9b-Q3_K_M.gguf",
+          "download_gb": 4.77,
+          "min_vram_gb": 6,
+          "rec_vram_gb": 8,
+          "quality": "Fair"
+        },
+        {
+          "id": "Q4_K_M",
+          "file": "flux-2-klein-base-9b-Q4_K_M.gguf",
+          "download_gb": 5.91,
+          "min_vram_gb": 8,
+          "rec_vram_gb": 10,
+          "quality": "Good"
+        },
+        {
+          "id": "Q5_K_M",
+          "file": "flux-2-klein-base-9b-Q5_K_M.gguf",
+          "download_gb": 7.02,
+          "min_vram_gb": 8,
+          "rec_vram_gb": 12,
+          "quality": "Very good"
+        },
+        {
+          "id": "Q6_K",
+          "file": "flux-2-klein-base-9b-Q6_K.gguf",
+          "download_gb": 7.94,
+          "min_vram_gb": 10,
+          "rec_vram_gb": 12,
+          "quality": "Excellent"
+        },
+        {
+          "id": "Q8_0",
+          "file": "flux-2-klein-base-9b-Q8_0.gguf",
+          "download_gb": 9.98,
+          "min_vram_gb": 12,
+          "rec_vram_gb": 20,
+          "quality": "Nearly the original"
+        }
+      ]
+    }
+  ],
+  "license": {
+    "name": "MIT (Sigil style), FLUX Non-Commercial License (Klein 9B)",
+    "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md"
+  }
+}

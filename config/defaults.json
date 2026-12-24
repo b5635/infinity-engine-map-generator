@@ -1,0 +1,13 @@
+{
+  "$comment": "Starting values and limits for the Create tab. Steps and guidance come from the chosen model (config/model.json).",
+  "generation": {
+    "width": 1024,
+    "height": 768,
+    "num_images": 1,
+    "sizes": [[1024, 768], [1024, 1024], [1280, 768], [768, 1024], [1280, 960], [1536, 1024]],
+    "size_range": [512, 1536],
+    "steps_range": [1, 50],
+    "guidance_range": [1.0, 10.0],
+    "num_images_range": [1, 4]
+  }
+}
