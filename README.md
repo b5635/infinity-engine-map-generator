@@ -2,6 +2,8 @@
 
 Makes area backgrounds that look like Planescape: Torment and the other Infinity Engine games. You describe a place, or paint a rough layout, and it draws the map. Everything runs on your own graphics card.
 
+Project page: <https://b5635.github.io/infinity-engine-map-generator/>
+
 ![The Create tab](assets/examples/create.png)
 
 ## What it does
@@ -27,8 +29,11 @@ Without an NVIDIA card you can still paint layouts, fix walk maps, look at game 
 
 Already use ComfyUI? Add its models folder on the Models tab, and Klein 9B files in there show up without downloading them again.
 
+Prefer to download a model yourself? The Models tab says exactly where files go and what they need to be named, and anything you copy in shows up. The official Black Forest Labs page asks you to sign in and accept its license; the mirror the app downloads from does not.
+
 ## Read more
 
+- [The project page](https://b5635.github.io/infinity-engine-map-generator/)
 - [How it works](docs/GUIDE.md), also in the app under Help
 - [Installing](docs/INSTALLATION.md)
 - [When something goes wrong](docs/TROUBLESHOOTING.md)

@@ -93,21 +93,56 @@ class ModelsPage(QWidget):
                 button("Open folder", self._open_folder),
                 button("Look again", session.rescan,
                        "Use this after copying files in by hand.")))
-        self.token = QLineEdit(placeholderText="hf_...")
-        self.token.setEchoMode(QLineEdit.Password)
-        self.token.setAccessibleName("Hugging Face token")
-        self.sign_button = button("Sign in", self._sign_in)
-        self.signed = label("", "help")
-        account = Card("Hugging Face account", "You don't need one for the "
-                       "downloads above. It's only for a model that asks you "
-                       "to accept a license first.").add(
-            self.signed, row(self.token, self.sign_button, stretch=False),
-            label('<a href="https://huggingface.co/settings/tokens">Make a '
-                  "token</a> with Read access and paste it here."))
-        account.findChildren(type(self.signed))[-1].setOpenExternalLinks(True)
+        # The Hugging Face account card is disabled for now: no token input
+        # is offered anywhere in the UI. Gated models are handled with the
+        # by-hand instructions card below instead.
+        # self.token = QLineEdit(placeholderText="hf_...")
+        # self.token.setEchoMode(QLineEdit.Password)
+        # self.token.setAccessibleName("Hugging Face token")
+        # self.sign_button = button("Sign in", self._sign_in)
+        # self.signed = label("", "help")
+        # account = Card("Hugging Face account", "You don't need one for the "
+        #                "downloads above. It's only for a model that asks you "
+        #                "to accept a license first.").add(
+        #     self.signed, row(self.token, self.sign_button, stretch=False),
+        #     label('<a href="https://huggingface.co/settings/tokens">Make a '
+        #           "token</a> with Read access and paste it here."))
+        # account.findChildren(type(self.signed))[-1].setOpenExternalLinks(True)
+
+        # Placing files by hand: only for the official (gated) base model,
+        # which asks for a Hugging Face account. Everything the app downloads
+        # itself needs no account. The repos come from config/model.json.
+        manual = None
+        if session.config.official_base_repo_id:
+            official = (f'<a href="https://huggingface.co/'
+                        f'{session.config.official_base_repo_id}">'
+                        f'{session.config.official_base_repo_id}</a>')
+            mirror = (f'<a href="https://huggingface.co/'
+                      f'{session.config.base_repo_id}">'
+                      f'{session.config.base_repo_id}</a>')
+            manual = Card(
+                "Get the official base model by hand",
+                "Training your own style needs the Klein 9B Base. The "
+                "downloads above need no account, but the official Black "
+                "Forest Labs page does: sign in there, accept its license, "
+                "then copy the files into the models folder yourself.")
+            note = label(
+                "1. Press <b>Open folder</b> on the Model folders card.<br>"
+                f"2. From {official} take <i>vae/</i>, <i>scheduler/</i>, "
+                "<i>tokenizer/</i> and <i>transformer/config.json</i>, and "
+                "put them in a <b>base</b> subfolder keeping the same "
+                f"layout. The ungated mirror {mirror} has the same files "
+                "and the buttons above already use it.<br>"
+                "3. Model files keep the name they had on Hugging Face, "
+                "for example <i>flux-2-klein-base-9b-Q4_K_M.gguf</i>. Drop "
+                "one anywhere in the folder, then press <b>Look again</b>.",
+                "help")
+            note.setOpenExternalLinks(True)
+            manual.add(note)
 
         columns = QHBoxLayout()
-        for cards in ((top, here, looks), (more, places, account)):
+        for cards in ((top, here, looks),
+                      (more, places, manual) if manual else (more, places)):
             column = QVBoxLayout()
             for card in cards:
                 column.addWidget(card)
@@ -127,8 +162,9 @@ class ModelsPage(QWidget):
         for signal in (session.library_changed, session.system_changed,
                        session.engine_changed, session.busy_changed):
             signal.connect(lambda *_a: self.refresh())
-        run_task(lambda _t: stored_token() is not None,
-                 on_done=self._show_token)
+        # Skip the stored-token check along with the account card.
+        # run_task(lambda _t: stored_token() is not None,
+        #          on_done=self._show_token)
         self._fill_offers()
         self.refresh()
 
@@ -369,20 +405,21 @@ class ModelsPage(QWidget):
         folder.mkdir(parents=True, exist_ok=True)
         open_path(folder)
 
-    def _show_token(self, signed: bool) -> None:
-        self.signed.setText("You're signed in." if signed
-                            else "You're not signed in.")
-
-    def _sign_in(self) -> None:
-        token = self.token.text().strip()
-        if not token:
-            self.signed.setText("Paste your token first.")
-            return
-        self.sign_button.setEnabled(False)
-
-        def done(name) -> None:
-            self.token.clear()
-            self.signed.setText(f"Signed in as {name}.")
-        run_task(lambda _t: sign_in(token), on_done=done,
-                 on_error=lambda exc: show_error(self, exc),
-                 on_finished=lambda: self.sign_button.setEnabled(True))
+    # Sign-in helpers disabled along with the Hugging Face account card.
+    # def _show_token(self, signed: bool) -> None:
+    #     self.signed.setText("You're signed in." if signed
+    #                         else "You're not signed in.")
+    #
+    # def _sign_in(self) -> None:
+    #     token = self.token.text().strip()
+    #     if not token:
+    #         self.signed.setText("Paste your token first.")
+    #         return
+    #     self.sign_button.setEnabled(False)
+    #
+    #     def done(name) -> None:
+    #         self.token.clear()
+    #         self.signed.setText(f"Signed in as {name}.")
+    #     run_task(lambda _t: sign_in(token), on_done=done,
+    #              on_error=lambda exc: show_error(self, exc),
+    #              on_finished=lambda: self.sign_button.setEnabled(True))

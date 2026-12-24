@@ -18,7 +18,7 @@ Close games, other AI programs and browser tabs with video. If that doesn't help
 
 Press Download again and it carries on where it was. Every file is checked at the end. A damaged one is deleted, and the app tells you.
 
-If Hugging Face says no, the model wants you to accept its license first. Open its page, accept, then make a token and paste it on the Models tab. The models in the list don't need that.
+If Hugging Face says no, the model wants you to accept its license first. Open its page while signed in and accept it, then download the files in your browser and copy them into the models folder - the Models tab has a card explaining where they go and what to name them. The models in the list don't need that.
 
 ## My model or style isn't in the list
 

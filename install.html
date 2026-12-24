@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install — Infinity Engine Map Generator</title>
+<meta name="description" content="How to install and run the Infinity Engine Map Generator on Windows: Start.bat, the other batch files, where things are saved, and how to remove it.">
+<link rel="icon" href="assets/icons/app_icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">IE Map Generator</a>
+    <a href="guide.html">Guide</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html" class="here">Install</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a class="right" href="https://github.com/b5635/infinity-engine-map-generator">GitHub</a>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>Installing</h1>
+    <p>One batch file does everything. No admin rights, no installers, nothing
+    outside the folder changes except your settings.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>The short version</h2>
+    <ol>
+      <li>Put the folder where you want it. It needs a few GB for Python
+          packages and 9&nbsp;GB or more for a model.</li>
+      <li>Double-click <code>Start.bat</code>.</li>
+    </ol>
+    <p>The first start looks for Python 3.10 or newer, and gets its own copy
+    if there is none. Then it installs the packages into <code>.venv</code>
+    inside the folder. That takes a few minutes, once. After that the app
+    opens like any program.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The other batch files</h2>
+    <table>
+      <tr><th>File</th><th>When to use it</th></tr>
+      <tr><td><code>Start.bat</code></td><td>Always.</td></tr>
+      <tr><td><code>Start.bat --debug</code></td><td>It doesn't start and you want to see why.</td></tr>
+      <tr><td><code>launch.bat</code></td><td>The same with a visible window.</td></tr>
+      <tr><td><code>setup.bat</code></td><td>Something is broken. Installs all packages again and leaves your models and maps alone.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where things are</h2>
+    <table>
+      <tr><th>What</th><th>Where</th></tr>
+      <tr><td>Models and styles</td><td><code>models</code></td></tr>
+      <tr><td>Your maps</td><td><code>output</code></td></tr>
+      <tr><td>Training sets and test pictures</td><td><code>training</code></td></tr>
+      <tr><td>Logs</td><td><code>logs</code></td></tr>
+      <tr><td>Settings, history, your own ideas</td><td><code>%APPDATA%\InfinityEngineMapGenerator</code></td></tr>
+    </table>
+    <p>Change the model folder on the Models tab and the maps folder under
+    File. The app writes both to a file called <code>.env</code> in the main
+    folder. You can edit it by hand:</p>
+    <p><code>IMMG_MODEL_DIR=D:\AI\models</code><br>
+    <code>IMMG_OUTPUT_DIR=D:\maps</code></p>
+    <p>Once a model is downloaded the app works offline.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Removing it</h2>
+    <p>Delete the folder, and
+    <code>%APPDATA%\InfinityEngineMapGenerator</code> if you want the settings
+    gone too.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="https://github.com/b5635/infinity-engine-map-generator">Source</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="https://huggingface.co/pokcx/pst-sigil-klein9b">The Sigil style</a>
+    </nav>
+    <p>The code and the Sigil style are MIT. FLUX.2 Klein 9B carries Black
+    Forest Labs' non-commercial license.</p>
+    <p>A fan project with no connection to Beamdog or Wizards of the Coast.</p>
+  </div>
+</footer>
+
+</body>
+</html>

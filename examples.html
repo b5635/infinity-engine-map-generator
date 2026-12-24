@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples — Infinity Engine Map Generator</title>
+<meta name="description" content="Example maps made with the Infinity Engine Map Generator, with the exact descriptions, settings and seeds that produced them.">
+<link rel="icon" href="assets/icons/app_icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">IE Map Generator</a>
+    <a href="guide.html">Guide</a>
+    <a href="examples.html" class="here">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a class="right" href="https://github.com/b5635/infinity-engine-map-generator">GitHub</a>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>Examples</h1>
+    <p>Every picture below was made by the app itself — Klein 9B Base with
+    the Sigil style, 24 steps, guidance 4, 1024&times;1024 pixels. Under each
+    one is the description that was typed, so you can reproduce it: same
+    seed, same words, same result.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+
+    <figure class="shot">
+      <a href="assets/examples/site/hive_square.jpg"><img src="assets/examples/site/hive_square.jpg" alt="A dirt square in a Hive slum with crooked tenements along the top at night"></a>
+      <figcaption>
+        <b>Hive square</b>
+        <span class="said">&ldquo;Sigil Hive slum, a wide empty packed dirt square in the lower half, crooked timber tenements with rusty metal roofs along the top, crates and barrels against the walls&rdquo;</span>
+        <div class="facts">Night &middot; rust and brown palette &middot; one of the app's built-in ideas &middot; seed 1001</div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a href="assets/examples/site/docks.jpg"><img src="assets/examples/site/docks.jpg" alt="A harbor street with warehouses and a wooden dock reaching into dark water"></a>
+      <figcaption>
+        <b>Docks</b>
+        <span class="said">&ldquo;a harbor street with warehouses, a wooden dock reaching into dark water, coiled rope, crates and barrels&rdquo;</span>
+        <div class="facts">Overcast &middot; rust and brown palette &middot; seed 1002</div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a href="assets/examples/site/crypt.jpg"><img src="assets/examples/site/crypt.jpg" alt="An underground crypt with rows of sarcophagi and carved arches in eerie green light"></a>
+      <figcaption>
+        <b>Crypt</b>
+        <span class="said">&ldquo;an underground crypt, stone floor, rows of sarcophagi along the walls, carved arches, bones in the corners, black outside the walls&rdquo;</span>
+        <div class="facts">Eerie glow &middot; cold greys palette &middot; seed 1003</div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a href="assets/examples/site/temple_hall.jpg"><img src="assets/examples/site/temple_hall.jpg" alt="A temple interior with polished stone floor, rows of columns and an altar"></a>
+      <figcaption>
+        <b>Temple hall</b>
+        <span class="said">&ldquo;the inside of a temple, polished stone floor, two rows of columns, an altar at the far end, braziers, dark outside the walls&rdquo;</span>
+        <div class="facts">Daylight &middot; warm stone palette &middot; seed 1004</div>
+      </figcaption>
+    </figure>
+
+    <figure class="shot">
+      <a href="assets/examples/site/forest_road.jpg"><img src="assets/examples/site/forest_road.jpg" alt="A dirt road through a thick forest in late afternoon light"></a>
+      <figcaption>
+        <b>Forest road</b>
+        <span class="said">&ldquo;a dirt road through a thick forest, tall trees on both sides, ferns, a fallen log&rdquo;</span>
+        <div class="facts">Late afternoon &middot; earthy greens palette &middot; seed 1005</div>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>From a painted layout</h2>
+    <p>You can also sketch the map first. On the Paint layout tab, flat
+    colours say where things go — here, buildings (dark red) along the top and
+    open ground (tan) below. The model paints the map to follow the sketch,
+    and the same colours give you a matching walk map.</p>
+    <figure class="shot">
+      <div class="pair">
+        <div>
+          <img class="sketch" src="assets/examples/site/layout_square_sketch.png" alt="The flat-colour layout sketch: dark red buildings along the top, tan ground below">
+          <div class="sketch-label">the sketch (built-in "Open square" template)</div>
+        </div>
+        <a href="assets/examples/site/layout_square.jpg"><img src="assets/examples/site/layout_square.jpg" alt="The finished map following the sketch: buildings along the top, open dirt square below" style="width:100%; border-radius:6px;"></a>
+      </div>
+      <figcaption>
+        <b>The same words as the first example, with the layout attached</b>
+        <span class="said">&ldquo;Sigil Hive slum, a wide empty packed dirt square in the lower half, crooked timber tenements with rusty metal roofs along the top, crates and barrels against the walls&rdquo;</span>
+        <div class="facts">Late afternoon &middot; rust and brown palette &middot; seed 1006 &middot; the colour legend in the prompt is what makes the model follow the sketch</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The app itself</h2>
+    <div class="grid">
+      <figure class="shot">
+        <a href="assets/examples/create.png"><img src="assets/examples/create.png" alt="The Create tab with a finished map"></a>
+        <figcaption><b>The Create tab</b><span class="facts">Describe a place, get a map. The strip at the bottom keeps earlier ones.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/examples/walkmap.png"><img src="assets/examples/walkmap.png" alt="The Walk map tab with green and red cells over a map"></a>
+        <figcaption><b>The Walk map tab</b><span class="facts">Green is walkable, red is blocked. Paint, erase and undo until it's right.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Reproducing these</h2>
+    <ul>
+      <li>Install the app (<a href="install.html">how</a>) and download
+          <strong>Klein 9B Base</strong> plus the <strong>Sigil style</strong>
+          on the Models tab.</li>
+      <li>Type the description above, pick the light and colors listed, and
+          set the seed to the number shown (untick "New every time" so the
+          seed sticks).</li>
+      <li>Base needs about <strong>24 steps</strong> and guidance
+          <strong>4</strong>. The app sets both for you when you pick the
+          model.</li>
+    </ul>
+    <p class="note">Every map the app saves carries its prompt, seed and
+    settings inside the picture file itself, so you can always see exactly how
+    one was made.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="https://github.com/b5635/infinity-engine-map-generator">Source</a>
+      <a href="guide.html">Guide</a>
+      <a href="install.html">Installing</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="https://huggingface.co/pokcx/pst-sigil-klein9b">The Sigil style</a>
+    </nav>
+    <p>The code and the Sigil style are MIT. FLUX.2 Klein 9B carries Black
+    Forest Labs' non-commercial license.</p>
+    <p>A fan project with no connection to Beamdog or Wizards of the Coast.</p>
+  </div>
+</footer>
+
+</body>
+</html>

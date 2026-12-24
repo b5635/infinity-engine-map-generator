@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — Infinity Engine Map Generator</title>
+<meta name="description" content="A plain-language guide to every part of the Infinity Engine Map Generator: first map, descriptions, layouts, walk maps, game areas, training and models.">
+<link rel="icon" href="assets/icons/app_icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">IE Map Generator</a>
+    <a href="guide.html" class="here">Guide</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a class="right" href="https://github.com/b5635/infinity-engine-map-generator">GitHub</a>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>Guide</h1>
+    <p>Everything the app can do, in plain language. You can read it start to
+    finish once, or jump to the part you're stuck on.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="toc">
+      <b>On this page</b>
+      <ol>
+        <li><a href="#before">Before you start</a></li>
+        <li><a href="#install">Installing</a></li>
+        <li><a href="#tour">A tour of the window</a></li>
+        <li><a href="#first">Your first map</a></li>
+        <li><a href="#describe">Writing a good description</a></li>
+        <li><a href="#ideas">Ideas to start from</a></li>
+        <li><a href="#look">Controlling the look</a></li>
+        <li><a href="#layout">Painting a layout</a></li>
+        <li><a href="#fix">Fixing and growing a map</a></li>
+        <li><a href="#walk">Walk maps</a></li>
+        <li><a href="#games">Maps from your games</a></li>
+        <li><a href="#train">Training your own style</a></li>
+        <li><a href="#models">Models and styles</a></li>
+        <li><a href="#files">Where things are saved</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="before">
+  <div class="wrap">
+    <h2>1. Before you start</h2>
+    <p>The app draws <strong>area backgrounds</strong> — the painted pictures
+    you walk around in inside classic Infinity Engine games like
+    <em>Planescape: Torment</em>, <em>Baldur's Gate</em> and the Icewind Dale
+    games. You describe a place (or sketch one), and an AI model paints it in
+    the isometric, pre-rendered style those games are known for.</p>
+    <p>Everything runs on your own computer. Nothing is uploaded, and once a
+    model is downloaded the app works offline.</p>
+    <h3>What you need</h3>
+    <ul>
+      <li>Windows 10 or 11.</li>
+      <li>An <strong>NVIDIA</strong> graphics card with 6&nbsp;GB of memory or
+          more. AMD and Intel cards can't make maps, but every other tab still
+          works.</li>
+      <li>12&nbsp;GB of card memory if you want to train your own style.</li>
+      <li>9&ndash;16&nbsp;GB of free disk for a model with everything around
+          it.</li>
+    </ul>
+    <p class="note">The model and its friends are big files. The app tells you
+    the size of everything before it downloads, and checks each file after —
+    it never pretends to make progress it isn't making.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>2. Installing</h2>
+    <p>Put the folder wherever you like and double-click
+    <code>Start.bat</code>. The first start finds Python (or installs its own
+    copy) and sets everything up inside the folder — a few minutes, once. No
+    admin rights needed.</p>
+    <p>The full details, including the other batch files and where each
+    folder lives, are on the <a href="install.html">Install page</a>.</p>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <h2>3. A tour of the window</h2>
+    <p>Six tabs, left to right:</p>
+    <table>
+      <tr><th>Tab</th><th>What it's for</th></tr>
+      <tr><td><strong>Create</strong></td><td>Type a description (or pick an idea) and make maps. Also where you fix a spot and extend a map.</td></tr>
+      <tr><td><strong>Paint layout</strong></td><td>Sketch where things go with flat colours; the map comes out matching your sketch.</td></tr>
+      <tr><td><strong>Walk map</strong></td><td>The game's record of where characters can walk. Guessed automatically, then editable.</td></tr>
+      <tr><td><strong>Game maps</strong></td><td>Finds your installed Infinity Engine games, opens their areas, and exports test areas.</td></tr>
+      <tr><td><strong>Train</strong></td><td>Teaches the model a new art style from your pictures or game areas.</td></tr>
+      <tr><td><strong>Models</strong></td><td>Downloads, sizes, styles and model folders. The status line at the top always says what's ready.</td></tr>
+    </table>
+    <p>The <strong>Help</strong> menu has this guide (as "How it works"), the
+    log folder, and an about box. The strip at the bottom of the window keeps
+    your recent maps; click one to reopen it.</p>
+  </div>
+</section>
+
+<section id="first">
+  <div class="wrap">
+    <h2>4. Your first map</h2>
+    <ol>
+      <li>Open the <strong>Models</strong> tab. If it says
+          <em>Ready</em>, you're set. If not, press <strong>Download</strong>
+          under Klein 9B Fast — the size that suits your card is already
+          picked, and the app asks before anything starts. The Sigil style is
+          a small extra file; grab it too.</li>
+      <li>Go to <strong>Create</strong> and say what the map should show, or
+          press <strong>Ideas</strong> for a ready-made one.</li>
+      <li>Press <strong>Make map</strong>. The first one takes longer because
+          the model has to load into your graphics card.</li>
+    </ol>
+    <p>Maps are saved by themselves in the maps folder (File → Open maps
+    folder). The strip at the bottom shows the earlier ones.</p>
+  </div>
+</section>
+
+<section id="describe">
+  <div class="wrap">
+    <h2>5. Writing a good description</h2>
+    <p>Say what the ground is, where the buildings stand and what's lying
+    around. One or two sentences are enough:</p>
+    <p class="note" style="font-style:italic;">
+      a wide empty packed dirt square in the lower half, crooked timber houses
+      along the top, crates against the walls
+    </p>
+    <ul>
+      <li><strong>Mention the ground first.</strong> Dirt, stone, wood, grass —
+          it sets the whole picture.</li>
+      <li><strong>Say where things are.</strong> "along the top", "in the
+          middle", "on both sides" works better than a list.</li>
+      <li><strong>Leave people out.</strong> They don't belong in a background
+          and the model draws them badly. The app even hides the negative
+          prompt for the fast model, which bakes that in.</li>
+      <li><strong>One place per map.</strong> "a tavern and a temple and a
+          dock" confuses it; make three maps instead.</li>
+    </ul>
+    <p>The app adds the camera angle and the style's trigger word for you —
+    you never have to think about that.</p>
+    <h3>Trying again</h3>
+    <p>If a map is <em>nearly</em> right, untick <strong>New every
+    time</strong> next to the seed, change a few words, and make it again.
+    Same seed plus small changes = small changes. Tick it again when you want
+    a fresh picture.</p>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="wrap">
+    <h2>6. Ideas to start from</h2>
+    <p><strong>Ideas</strong> on the Create tab holds 26 ready-made places in
+    six families: City (Hive square, market, docks, noble district…), Indoors
+    (tavern, temple, library, mortuary), Dungeon (crypt, sewers, prison,
+    cavern, spider nest), Outdoors (forest road, ruins, bandit camp, village,
+    snowy pass, graveyard) and the planes (Baator, Mechanus, Limbo).</p>
+    <p>Picking an idea fills in the description and, when it helps, a matching
+    layout on the Paint layout tab. They're a starting point — edit the words
+    to make it yours. Your own edited ideas can be saved from the Ideas
+    dialog.</p>
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <h2>7. Controlling the look</h2>
+    <table>
+      <tr><th>Setting</th><th>What it does</th></tr>
+      <tr><td><strong>Light</strong></td><td>Daylight, overcast, late afternoon, night, torchlight or eerie glow. Night gives warm window light; torchlight gives pools of fire light on the floor.</td></tr>
+      <tr><td><strong>Colors</strong></td><td>The overall palette. "Rust and brown" is the Planescape: Torment look; there are earthy greens, cold greys, warm stone and hellish reds too.</td></tr>
+      <tr><td><strong>Steps</strong></td><td>How often the model goes over the picture. 4 is right for Klein 9B Fast; the Base model needs about 24. More steps cost time, not quality, past a point.</td></tr>
+      <tr><td><strong>Guidance</strong></td><td>How hard the model follows the words. The Fast model ignores this — it's baked in. Base likes about 4.</td></tr>
+      <tr><td><strong>Avoid</strong></td><td>Things you don't want to see, e.g. "people, text". Only the Base model has this; Fast doesn't need it.</td></tr>
+    </table>
+    <p class="note">Settings that the selected model can't use are hidden
+    automatically — the app never offers a control that would do nothing.</p>
+  </div>
+</section>
+
+<section id="layout">
+  <div class="wrap">
+    <h2>8. Painting a layout</h2>
+    <p>On <strong>Paint layout</strong> you sketch the map in flat colours
+    before painting it for real. Rough shapes are fine — the model smooths
+    them.</p>
+    <table>
+      <tr><th>Colour</th><th>Means</th></tr>
+      <tr><td><span style="color:#9c7c58">&#9632;</span> tan</td><td>open walkable ground — dirt, sand, mud</td></tr>
+      <tr><td><span style="color:#969696">&#9632;</span> light gray</td><td>paved stone walkway</td></tr>
+      <tr><td><span style="color:#c48c28">&#9632;</span> yellow</td><td>wooden plank floor — docks, bridges, indoors</td></tr>
+      <tr><td><span style="color:#703a2e">&#9632;</span> dark red</td><td>buildings, roof and front included</td></tr>
+      <tr><td><span style="color:#e8e0c8">&#9632;</span> cream</td><td>thin walls and fences</td></tr>
+      <tr><td><span style="color:#305464">&#9632;</span> teal</td><td>water — too deep to walk in</td></tr>
+      <tr><td><span style="color:#40682c">&#9632;</span> green</td><td>trees and dense plants</td></tr>
+      <tr><td><span style="color:#dc5a1e">&#9632;</span> orange</td><td>crates, barrels and clutter</td></tr>
+      <tr><td><span style="color:#241c1c">&#9632;</span> black</td><td>dark rubble, pits, the edges of a map</td></tr>
+    </table>
+    <p>Start from a <strong>template</strong> (diagonal street, open square,
+    dungeon rooms…) and paint over it, or start from empty ground. Then press
+    <strong>Use this layout</strong>: the Create tab gets your sketch as a
+    reference, plus a colour legend in the prompt so the model knows what the
+    colours mean — without that legend it follows them badly.</p>
+    <p>A layout also gives you a matching <strong>walk map</strong> for free:
+    every colour already knows whether characters can walk on it.</p>
+  </div>
+</section>
+
+<section id="fix">
+  <div class="wrap">
+    <h2>9. Fixing and growing a map</h2>
+    <h3>Fix a spot</h3>
+    <p>Paint over the part that came out wrong, say what should be there
+    instead, and press <strong>Repaint</strong>. Only the painted part
+    changes; the rest is copied back exactly, pixel for pixel.</p>
+    <h3>Extend</h3>
+    <p>Game areas are often 2000 pixels or wider. <strong>Extend</strong> adds
+    more map on one side, and works best when your description fits the new
+    part too ("the street continues…"). The model only sees what's close to
+    the new part, or it would paint copies of the old one. A walk map you
+    already made is kept and grows with the picture.</p>
+    <h3>History</h3>
+    <p>Every change is saved as a new picture, so the old one is still in the
+    strip at the bottom. Nothing is ever overwritten.</p>
+  </div>
+</section>
+
+<section id="walk">
+  <div class="wrap">
+    <h2>10. Walk maps</h2>
+    <p>The game needs to know where people can walk. On the
+    <strong>Walk map</strong> tab, green is walkable and red is blocked.</p>
+    <ul>
+      <li>If you painted a layout, the walk map is already there. Otherwise
+          press <strong>Guess from the picture</strong> and fix what it got
+          wrong.</li>
+      <li>The <strong>Original</strong> brush brings back what was there
+          before, only where you paint. <strong>Back to original</strong>
+          undoes everything.</li>
+      <li><strong>Clean up edges</strong> removes specks. <strong>Block
+          cut-off spots</strong> closes places nobody can reach.</li>
+      <li>The checks panel warns you about isolated pockets and spots stuck
+          against walls.</li>
+    </ul>
+    <p><strong>Export for the game</strong> writes the area files to a folder
+    you pick, with a README saying how to try the area out. The app never
+    writes into a game folder — games are only ever read.</p>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <h2>11. Maps from your games</h2>
+    <p><strong>Game maps</strong> finds your installed Infinity Engine games
+    and lists every area in them. Open one to look at it, fix its walk map,
+    or repaint parts of it with the Create tab.</p>
+    <p>Exporting writes WED, TIS, ARE and search map files for a test area.
+    What the export doesn't have: wall polygons, doors, exits and creatures —
+    add those with Near Infinity or DLTCEP.</p>
+    <p class="note">Those maps belong to the people who made the games. Keep
+    them, and styles trained on them, to yourself unless you know you're
+    allowed to share.</p>
+  </div>
+</section>
+
+<section id="train">
+  <div class="wrap">
+    <h2>12. Training your own style</h2>
+    <p>You need an NVIDIA card with 12&nbsp;GB or more, and the
+    <strong>Klein 9B Base</strong> model. The Download button on the Models
+    tab needs no account; if you'd rather get the official Black Forest Labs
+    files yourself, that page asks you to sign in and accept its license, and
+    the Models tab explains where to copy them.</p>
+    <ol>
+      <li>On <strong>Train</strong>, give the style a name and add pictures or
+          game areas. Ten is a minimum, and they should look like they belong
+          together.</li>
+      <li>Say what each one shows. Describe the <em>place</em>, not the art
+          style.</li>
+      <li>Make the training set and look through the tiles. Delete the bad
+          ones.</li>
+      <li>Start training. It takes a few hours. A test picture shows up every
+          250 steps.</li>
+    </ol>
+    <p>You can stop at any time and continue later. Training runs as its own
+    process, so all your graphics memory is free again when it ends. The
+    finished style shows up on the Models tab like any other.</p>
+  </div>
+</section>
+
+<section id="models">
+  <div class="wrap">
+    <h2>13. Models and styles</h2>
+    <p>The Models tab shows what's on disk, what's in use and what else is
+    available. Two model families:</p>
+    <table>
+      <tr><th>Model</th><th>Steps</th><th>Use it for</th></tr>
+      <tr><td><strong>Klein 9B Fast</strong></td><td>4</td><td>making maps. Finishes in seconds to a couple of minutes.</td></tr>
+      <tr><td><strong>Klein 9B Base</strong></td><td>~24</td><td>training your own style; can make maps too, about 12&times; slower.</td></tr>
+    </table>
+    <p>Each comes in sizes from 3.4&nbsp;GB to 10.3&nbsp;GB. Smaller fits
+    smaller cards; bigger is a little better. The tab marks which sizes your
+    card can run and which is best for it.</p>
+    <h3>Styles</h3>
+    <p>A style is a small file (&#8776;0.2&nbsp;GB) that gives the model a
+    certain look. The built-in one is <em>Planescape: Torment — Sigil</em>;
+    switch it off for things the style never saw. The strength slider: 100%
+    is how the style was trained, lower lets more of the plain model through,
+    above 120% it often breaks.</p>
+    <h3>Files you already have</h3>
+    <p><strong>Add a folder I already have</strong> points the app at, say,
+    ComfyUI's models folder — files are used where they are, nothing is
+    copied. Model files must keep the name they had on Hugging Face (for
+    example <code>flux-2-klein-9b-Q4_K_M.gguf</code>); press
+    <strong>Look again</strong> after copying anything in.</p>
+  </div>
+</section>
+
+<section id="files">
+  <div class="wrap">
+    <h2>14. Where things are saved</h2>
+    <table>
+      <tr><th>What</th><th>Where</th></tr>
+      <tr><td>Models and styles</td><td><code>models</code> (changeable on the Models tab)</td></tr>
+      <tr><td>Your maps</td><td><code>output</code> (File → Change maps folder)</td></tr>
+      <tr><td>Training sets and test pictures</td><td><code>training</code></td></tr>
+      <tr><td>Logs</td><td><code>logs</code> (Help → Open log folder)</td></tr>
+      <tr><td>Settings, history, your own ideas</td><td><code>%APPDATA%\InfinityEngineMapGenerator</code></td></tr>
+    </table>
+    <p>Stuck on something? The <a href="troubleshooting.html">Troubleshooting
+    page</a> covers the usual suspects.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="https://github.com/b5635/infinity-engine-map-generator">Source</a>
+      <a href="examples.html">Examples</a>
+      <a href="install.html">Installing</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="https://huggingface.co/pokcx/pst-sigil-klein9b">The Sigil style</a>
+    </nav>
+    <p>The code and the Sigil style are MIT. FLUX.2 Klein 9B carries Black
+    Forest Labs' non-commercial license.</p>
+    <p>A fan project with no connection to Beamdog or Wizards of the Coast.</p>
+  </div>
+</footer>
+
+</body>
+</html>

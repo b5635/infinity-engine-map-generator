@@ -10,6 +10,8 @@
   "pipeline_class": "Flux2KleinPipeline",
   "base_repo_id": "unsloth/FLUX.2-klein-base-9B",
   "base_repo_comment": "Ungated mirror of black-forest-labs/FLUX.2-klein-base-9B. Only the small shared parts (VAE, scheduler, tokenizer, transformer config) come from here.",
+  "official_base_repo_id": "black-forest-labs/FLUX.2-klein-base-9B",
+  "official_base_repo_comment": "The gated original. The app never downloads from it; it is only offered as a link so people who want to train their own style can accept the license and place the files by hand.",
   "component_paths": [
     "vae/",
     "scheduler/",

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity Engine Map Generator</title>
+<meta name="description" content="A Windows app that paints area backgrounds in the style of Planescape: Torment and the other Infinity Engine games, with AI running on your own computer.">
+<link rel="icon" href="assets/icons/app_icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">IE Map Generator</a>
+    <a href="guide.html">Guide</a>
+    <a href="examples.html">Examples</a>
+    <a href="install.html">Install</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+    <a class="right" href="https://github.com/b5635/infinity-engine-map-generator">GitHub</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/icons/app_icon.png" alt="App icon">
+    <h1>Infinity Engine Map Generator</h1>
+    <p class="tagline">
+      Paints area backgrounds in the style of <em>Planescape: Torment</em> and
+      the other Infinity Engine games. Describe a place, or sketch a rough
+      layout, and the AI draws the map &mdash; all on your own computer.
+    </p>
+    <a class="cta main" href="install.html">Get started</a>
+    <a class="cta plain" href="examples.html">See examples</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="cell"><b>Maps from a description</b><span>Say what the place looks like, pick one of 26 starting ideas, and get a painted background.</span></div>
+      <div class="cell"><b>Follows your layout</b><span>Paint ground, buildings and water on a sketch and the map comes out matching it.</span></div>
+      <div class="cell"><b>Fix and extend</b><span>Repaint one spot that came out wrong, or grow a map to game-area size, a side at a time.</span></div>
+      <div class="cell"><b>Walk maps</b><span>It guesses where characters can walk; paint, erase and undo until it's right.</span></div>
+      <div class="cell"><b>Your own games</b><span>Finds installed Infinity Engine games, opens their areas, and exports test areas for them.</span></div>
+      <div class="cell"><b>Your own style</b><span>Train a custom look on your pictures or game areas and use it like the built-in Sigil style.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Getting started</h2>
+    <ol>
+      <li><b>Double-click <code>Start.bat</code>.</b> The first run sets up its own Python inside the folder &mdash; that takes a few minutes, once.</li>
+      <li><b>Open the Models tab and press Download.</b> The app picks a model size that fits your graphics card and asks before it starts. No account needed.</li>
+      <li><b>Go to Create, describe a place, press Make map.</b> The first map takes longer because the model has to load.</li>
+    </ol>
+    <p class="note">
+      You need Windows 10 or 11 and an NVIDIA card with 6&nbsp;GB of memory or
+      more (12&nbsp;GB to train your own style). A model with everything around
+      it takes 9&ndash;16&nbsp;GB of disk. Already use ComfyUI? Point the app at
+      its models folder and your files show up without downloading again.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <div class="grid">
+      <figure class="shot">
+        <a href="assets/examples/create.png"><img src="assets/examples/create.png" alt="The Create tab with a finished map"></a>
+        <figcaption><b>The Create tab</b><span class="facts">Describe a place, get a map.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="assets/examples/walkmap.png"><img src="assets/examples/walkmap.png" alt="The Walk map tab"></a>
+        <figcaption><b>The Walk map tab</b><span class="facts">Green is walkable, red is blocked.</span></figcaption>
+      </figure>
+    </div>
+    <p style="text-align:center; margin-top:20px;">
+      <a href="examples.html">More examples, with the prompts that made them &rarr;</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav class="foot">
+      <a href="https://github.com/b5635/infinity-engine-map-generator">Source</a>
+      <a href="guide.html">Guide</a>
+      <a href="examples.html">Examples</a>
+      <a href="install.html">Installing</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="https://huggingface.co/pokcx/pst-sigil-klein9b">The Sigil style</a>
+    </nav>
+    <p>
+      The code and the Sigil style are MIT. FLUX.2 Klein 9B carries Black
+      Forest Labs' non-commercial license &mdash; read it before selling
+      anything made with it.
+    </p>
+    <p>A fan project with no connection to Beamdog or Wizards of the Coast.</p>
+  </div>
+</footer>
+
+</body>
+</html>

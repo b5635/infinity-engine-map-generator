@@ -50,7 +50,7 @@ Those maps belong to the people who made the games. Keep them, and styles traine
 
 ## Training your own style
 
-You need an NVIDIA card with 12 GB or more, and the Klein 9B Base model from the Models tab.
+You need an NVIDIA card with 12 GB or more, and the Klein 9B Base model from the Models tab. The Download button there needs no account. If you'd rather get the official Black Forest Labs files yourself, that page asks you to sign in and accept its license; the Models tab has a card explaining where to copy them.
 
 1. On **Train**, give the style a name and add pictures or game areas. Ten is a minimum, and they should look like they belong together.
 2. Say what each one shows. Describe the place, not the art style.

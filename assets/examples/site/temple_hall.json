@@ -1,0 +1,23 @@
+{
+  "prompt": "pstsigil, isometric pre-rendered game background seen from above at an angle, the inside of a temple, polished stone floor, two rows of columns, an altar at the far end, braziers, dark outside the walls, painted shadows, warm sandstone palette",
+  "negative_prompt": "people, text",
+  "seed": 1004,
+  "steps": 24,
+  "guidance_scale": 4.0,
+  "width": 1024,
+  "height": 1024,
+  "num_images": 1,
+  "model_repo": "flux-2-klein-base-9b-Q4_K_M.gguf",
+  "created": "2026-12-24T11:55:57-0800",
+  "generator": "InfinityEngineMapGenerator",
+  "style": "Planescape: Torment - Sigil",
+  "style_strength": 1.0,
+  "layout": false,
+  "example": {
+    "stem": "temple_hall",
+    "preset": "temple",
+    "template": null,
+    "light": "Daylight",
+    "palette": "Warm stone"
+  }
+}

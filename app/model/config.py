@@ -46,6 +46,7 @@ class ModelConfig:
     trigger_word: str
     pipeline_class: str
     base_repo_id: str
+    official_base_repo_id: str      # gated original, shown as a link only
     component_paths: list[str]
     text_encoder_repo_id: str
     text_encoder_file: str
@@ -93,6 +94,8 @@ def load_model_config(path: Path | None = None) -> ModelConfig:
             trigger_word=str(data.get("trigger_word") or ""),
             pipeline_class=str(data["pipeline_class"]),
             base_repo_id=str(data["base_repo_id"]),
+            official_base_repo_id=str(
+                data.get("official_base_repo_id", "") or ""),
             component_paths=list(data["component_paths"]),
             text_encoder_repo_id=encoder["repo_id"],
             text_encoder_file=encoder["file"],

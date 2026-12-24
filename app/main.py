@@ -58,10 +58,12 @@ def main() -> int:
             session.open_picture(picture)
         except Exception as exc:
             show_error(window, exc)
-    if not session.settings.seen_welcome:
-        session.settings.seen_welcome = True
-        session.save()
-        window.show_help()
+    # The first-run help dialog was removed for now; the guide stays in the
+    # Help menu.
+    # if not session.settings.seen_welcome:
+    #     session.settings.seen_welcome = True
+    #     session.save()
+    #     window.show_help()
     return app.exec()
 
 
