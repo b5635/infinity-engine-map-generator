@@ -1,14 +1,16 @@
 {
-  "prompt": "pstsigil, Planescape Torment 1999 pre-rendered isometric game map, near top-down camera, the Hive slum of Sigil. Heavy dark structures: riveted iron domes with radiating ribs, spiked cones with curved blades, notched stone battlements, rusted iron, cracked olive-brown mud ground with darker worn paths, barrels, carts and crates. Bump-mapped 1999 CGI textures, very dark, desaturated rust, umber and slate grey, hard shadows. No people, no text.",
-  "seed": 2,
+  "prompt": "pstsigil, Repaint image 1 as a finished game map: keep exactly the layout of image 1, every building where a block is and the open street where image 1 is empty; use the painting style, materials and camera angle of image 2. Planescape Torment 1999 pre-rendered game map, near top-down camera, the Hive slum of Sigil. Heavy dark alien structures seen mostly from above: riveted iron domes with radiating ribs, spiked cones with curved blades, notched stone battlements, bone-like arches, wire cages, sagging plank heaps. No ordinary houses, no half-timbering, no shingle roofs, no windows with frames. Bump-mapped 1999 CGI textures, very dark, desaturated rust, umber and slate grey, hard shadows. One wide empty dirt street runs from the left edge across to the right edge. Structures above the street show their front walls; a few roofs along the bottom. The ground is smooth packed dusty brown dirt with soft painted light and dark patches, no pebbles, no cobblestones, no gravel, no scattered stones. Overcast diffuse daylight. Small clutter only against the walls: crates, barrels, a broken cart. Muted rust, umber and grey palette, painted shadows. No people, no text, no sky.",
+  "negative_prompt": "",
+  "seed": 21,
+  "layout_seed": 3,
   "steps": 4,
   "guidance_scale": 1.0,
   "width": 1280,
   "height": 960,
   "model": "flux-2-klein-9b + pstsigil9b_v1_2000 LoRA",
-  "pipeline": "kitbash blockout repainted with img2img, denoise 0.55",
+  "pipeline": "flat block layout as image 1 plus a real Hive crop as image 2, reference repaint",
   "created": "2026-12-18",
-  "generator": "pst-mapgen research (kb_batch)",
+  "generator": "pst-mapgen research (gen_batch)",
   "style": "Planescape: Torment - Sigil",
-  "layout": "a street running left to right"
+  "layout": "east_west"
 }

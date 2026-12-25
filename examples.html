@@ -24,12 +24,11 @@
 <header class="page">
   <div class="wrap">
     <h1>Examples</h1>
-    <p>These are the Hive maps the style was built for: Planescape: Torment
-    country lanes of rust and umber, painted the way the 1999 game painted
-    them. They were made with FLUX.2 Klein 9B and the Sigil style LoRA —
-    the same model and style the app downloads — while the style was being
-    developed. Under each one is how it was made, so you can recognise the
-    recipe when the app produces its own versions.</p>
+    <p>These are the Hive maps the Sigil style was trained and tuned on —
+    the same ones in the style's gallery on Hugging Face. They were made with
+    FLUX.2 Klein 9B and the Sigil style LoRA, the same model and style the
+    app downloads. Under each one is how it was made, so you can recognise
+    the recipe when the app produces its own versions.</p>
   </div>
 </header>
 
@@ -38,53 +37,65 @@
     <h2>Hive squares and streets</h2>
     <p>Four maps, four street plans: an open square, a street left to right,
     a street crossing the map diagonally, and a street that bends a corner.
-    All four started as a rough blockout of the street plan and were repainted
-    by the model in one pass.</p>
+    Each one was given two pictures: a flat blockout saying where the
+    buildings stand, and a crop of the real Hive for the painting style. The
+    model keeps the blockout's plan and repaints everything else in one
+    pass.</p>
     <div class="grid">
       <figure class="shot">
-        <a href="assets/examples/site/hive_square.jpg"><img src="assets/examples/site/hive_square.jpg" alt="An open dirt square in the Hive with a spiked iron dome and crates along the top edge"></a>
+        <a href="assets/examples/site/hive_square.jpg"><img src="assets/examples/site/hive_square.jpg" alt="An open dirt square in the Hive with ribbed iron domes and shacks along the top edge"></a>
         <figcaption>
           <b>Open square</b>
-          <span class="said">Heavy structures along the top, the whole lower half open dirt that runs off the edge.</span>
-          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 1 &middot; 1280&times;960</div>
+          <span class="said">Structures only along the top and the upper sides; the whole lower half open dirt that runs off the edge.</span>
+          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 7 &middot; 1280&times;960</div>
         </figcaption>
       </figure>
       <figure class="shot">
-        <a href="assets/examples/site/hive_street.jpg"><img src="assets/examples/site/hive_street.jpg" alt="A Hive street running left to right with ribbed domes and spiked cones above it"></a>
+        <a href="assets/examples/site/hive_street.jpg"><img src="assets/examples/site/hive_street.jpg" alt="A Hive street running left to right with shacks and a ribbed dome at the top right"></a>
         <figcaption>
           <b>Street, left to right</b>
           <span class="said">Structures above the street show their fronts; a few roofs along the bottom.</span>
-          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 2 &middot; 1280&times;960</div>
+          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 21 &middot; 1280&times;960</div>
         </figcaption>
       </figure>
       <figure class="shot">
-        <a href="assets/examples/site/hive_diagonal.jpg"><img src="assets/examples/site/hive_diagonal.jpg" alt="A Hive street running diagonally with a great riveted dome at the upper left"></a>
+        <a href="assets/examples/site/hive_diagonal.jpg"><img src="assets/examples/site/hive_diagonal.jpg" alt="A Hive street running diagonally with a long rusted building at the upper left"></a>
         <figcaption>
           <b>Diagonal street</b>
           <span class="said">One wide empty street from the lower left to the upper right, buildings seen from behind at the lower right.</span>
-          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 1 &middot; 1280&times;960</div>
+          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 14 &middot; 1280&times;960</div>
         </figcaption>
       </figure>
       <figure class="shot">
-        <a href="assets/examples/site/hive_corner.jpg"><img src="assets/examples/site/hive_corner.jpg" alt="A Hive street entering from the left and bending down past a spiked gate structure"></a>
+        <a href="assets/examples/site/hive_corner.jpg"><img src="assets/examples/site/hive_corner.jpg" alt="A Hive street entering from the left and bending down past a great spiked dome"></a>
         <figcaption>
           <b>Corner street</b>
           <span class="said">The street enters from the left and bends down; structures fill the upper right and the lower left.</span>
-          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 2 &middot; 1280&times;960</div>
+          <div class="facts">Klein 9B &middot; Sigil style &middot; seed 14 &middot; 1280&times;960</div>
         </figcaption>
       </figure>
     </div>
     <div class="note">
-      <b>The prompt behind all four.</b> The style LoRA answers to the trigger
-      word <i>pstsigil</i>; the words below are the rest of it, verbatim. The
-      street plan comes from the blockout image, not from text.
-      <p>&ldquo;pstsigil, Planescape Torment 1999 pre-rendered isometric game
-      map, near top-down camera, the Hive slum of Sigil. Heavy dark structures:
-      riveted iron domes with radiating ribs, spiked cones with curved blades,
-      notched stone battlements, rusted iron, cracked olive-brown mud ground
-      with darker worn paths, barrels, carts and crates. Bump-mapped 1999 CGI
-      textures, very dark, desaturated rust, umber and slate grey, hard
-      shadows. No people, no text.&rdquo;</p>
+      <b>The prompt behind all four.</b> Image 1 is the blockout and image 2
+      is the Hive crop; the trigger word <i>pstsigil</i> is what the style was
+      trained on. The words below are the rest, verbatim — only the street
+      sentence changes between the four.
+      <p>&ldquo;pstsigil, Repaint image 1 as a finished game map: keep exactly
+      the layout of image 1, every building where a block is and the open
+      street where image 1 is empty; use the painting style, materials and
+      camera angle of image 2. Planescape Torment 1999 pre-rendered game map,
+      near top-down camera, the Hive slum of Sigil. Heavy dark alien
+      structures seen mostly from above: riveted iron domes with radiating
+      ribs, spiked cones with curved blades, notched stone battlements,
+      bone-like arches, wire cages, sagging plank heaps. No ordinary houses,
+      no half-timbering, no shingle roofs, no windows with frames. Bump-mapped
+      1999 CGI textures, very dark, desaturated rust, umber and slate grey,
+      hard shadows. [street sentence] The ground is smooth packed dusty brown
+      dirt with soft painted light and dark patches, no pebbles, no
+      cobblestones, no gravel, no scattered stones. Overcast diffuse daylight.
+      Small clutter only against the walls: crates, barrels, a broken cart.
+      Muted rust, umber and grey palette, painted shadows. No people, no text,
+      no sky.&rdquo;</p>
     </div>
   </div>
 </section>
@@ -92,30 +103,29 @@
 <section>
   <div class="wrap">
     <h2>From a painted layout</h2>
-    <p>The same recipe the app's Paint layout tab uses: block out where the
-    buildings stand first, then let the model repaint it. The blockout below
-    was assembled from real Hive parts; the model keeps every structure where
-    it is and unifies light, texture and colour around it. The blockout also
-    gives you the walk map for free — what you could not walk in the sketch
-    is what the game will block.</p>
+    <p>This is the recipe the app's Paint layout tab follows. Block out where
+    the buildings stand first — flat shapes are enough — then let the model
+    repaint it. The blockout below says &ldquo;structures along the top, open
+    ground below, a street bending through the middle&rdquo;; the map that
+    comes back keeps that plan exactly.</p>
     <figure class="shot">
       <div class="pair">
         <div>
-          <img class="sketch" src="assets/examples/site/layout_start.jpg" alt="The rough blockout: Hive structures assembled along the top, open ground below">
+          <img class="sketch" src="assets/examples/site/layout_sketch.png" alt="The flat blockout: grey and brown blocks along the top, brown open ground below">
           <div class="sketch-label">the blockout the model was given</div>
         </div>
-        <a href="assets/examples/site/hive_square.jpg"><img src="assets/examples/site/hive_square.jpg" alt="The finished map following the blockout" style="width:100%; border-radius:6px;"></a>
+        <a href="assets/examples/site/hive_lane.jpg"><img src="assets/examples/site/hive_lane.jpg" alt="The finished map following the blockout: a domed structure along the top left and a street bending through the middle" style="width:100%; border-radius:6px;"></a>
       </div>
       <figcaption>
-        <b>The open square, from blockout to finished map</b>
-        <div class="facts">Same prompt and seed as the first example above &middot; repainted in one pass at 55% denoise</div>
+        <b>A lane with a broken cart, from blockout to finished map</b>
+        <div class="facts">Same prompt family as above, street sentence for a left-to-right street &middot; seed 7 &middot; one pass</div>
       </figcaption>
     </figure>
     <figure class="shot">
-      <a href="assets/examples/site/layout_walk.png"><img src="assets/examples/site/layout_walk.png" alt="The walk mask: black where the player can walk, white where blocked" style="max-width:420px;"></a>
+      <a href="assets/examples/site/layout_walk.png"><img src="assets/examples/site/layout_walk.png" alt="The walk mask: white where the player can walk, black where blocked" style="max-width:420px;"></a>
       <figcaption>
         <b>And the walk map that comes with it</b>
-        <div class="facts">Black is walkable. The app's Walk map tab paints exactly this kind of mask, cell by cell.</div>
+        <div class="facts">White is walkable, black is blocked — the street of the sketch, nothing else. The app's Walk map tab paints exactly this kind of mask, cell by cell.</div>
       </figcaption>
     </figure>
   </div>
@@ -149,8 +159,8 @@
           rest of the prompt for you: trigger word, camera, light and
           palette.</li>
       <li>Want the street plan decided up front? Block it out on the Paint
-          layout tab and the model paints to follow it, the way the square
-          above was made.</li>
+          layout tab and the model paints to follow it, the way the lane above
+          was made.</li>
       <li>Base needs about <strong>24 steps</strong> and guidance
           <strong>4</strong>. The app sets both for you when you pick the
           model.</li>
