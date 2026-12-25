@@ -1,23 +1,14 @@
 {
-  "prompt": "pstsigil, isometric pre-rendered game background seen from above at an angle, Sigil Hive slum, a wide empty packed dirt square in the lower half, crooked timber tenements with rusty metal roofs along the top, crates and barrels against the walls, at night, dark blue ambient light, warm orange lamplight from windows, painted shadows, muted rust and brown palette",
-  "negative_prompt": "people, text",
-  "seed": 1001,
-  "steps": 24,
-  "guidance_scale": 4.0,
-  "width": 1024,
-  "height": 1024,
-  "num_images": 1,
-  "model_repo": "flux-2-klein-base-9b-Q4_K_M.gguf",
-  "created": "2026-12-24T11:48:20-0800",
-  "generator": "InfinityEngineMapGenerator",
+  "prompt": "pstsigil, Planescape Torment 1999 pre-rendered isometric game map, near top-down camera, the Hive slum of Sigil. Heavy dark structures: riveted iron domes with radiating ribs, spiked cones with curved blades, notched stone battlements, rusted iron, cracked olive-brown mud ground with darker worn paths, barrels, carts and crates. Bump-mapped 1999 CGI textures, very dark, desaturated rust, umber and slate grey, hard shadows. No people, no text.",
+  "seed": 1,
+  "steps": 4,
+  "guidance_scale": 1.0,
+  "width": 1280,
+  "height": 960,
+  "model": "flux-2-klein-9b + pstsigil9b_v1_2000 LoRA",
+  "pipeline": "kitbash blockout repainted with img2img, denoise 0.55",
+  "created": "2026-12-18",
+  "generator": "pst-mapgen research (kb_batch)",
   "style": "Planescape: Torment - Sigil",
-  "style_strength": 1.0,
-  "layout": false,
-  "example": {
-    "stem": "hive_square",
-    "preset": "hive_square",
-    "template": null,
-    "light": "Night",
-    "palette": "Rust and brown (Torment)"
-  }
+  "layout": "open square with buildings along the top"
 }

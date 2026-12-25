@@ -1,0 +1,14 @@
+{
+  "prompt": "pstsigil, Planescape Torment 1999 pre-rendered isometric game map, near top-down camera, the Hive slum of Sigil. Heavy dark structures: riveted iron domes with radiating ribs, spiked cones with curved blades, notched stone battlements, rusted iron, cracked olive-brown mud ground with darker worn paths, barrels, carts and crates. Bump-mapped 1999 CGI textures, very dark, desaturated rust, umber and slate grey, hard shadows. No people, no text.",
+  "seed": 2,
+  "steps": 4,
+  "guidance_scale": 1.0,
+  "width": 1280,
+  "height": 960,
+  "model": "flux-2-klein-9b + pstsigil9b_v1_2000 LoRA",
+  "pipeline": "kitbash blockout repainted with img2img, denoise 0.55",
+  "created": "2026-12-18",
+  "generator": "pst-mapgen research (kb_batch)",
+  "style": "Planescape: Torment - Sigil",
+  "layout": "a street running left to right"
+}
